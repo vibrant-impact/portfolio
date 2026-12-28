@@ -3,7 +3,7 @@
 
 Welcome to my professional portfolio. This repository serves as the live deployment of my work, showcasing a fusion of high-end brand identity, technical packaging design, and custom frontend development.
 
-## 🚀 [View My Live Portfolio](https://vibrant-impact.github.io/)
+## 🚀 [View My Live Portfolio](https://stephanieotteson.com/)
 
 ---
 
