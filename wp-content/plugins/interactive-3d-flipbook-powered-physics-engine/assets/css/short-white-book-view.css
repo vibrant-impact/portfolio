@@ -167,7 +167,7 @@ a.disabled, .cmd.disabled {
   width: 100%;
   height: 100%;
   background-size: contain;
-  background-image: url('https://stephanieotteson.com/wp-content/plugins/interactive-3d-flipbook-powered-physics-engine/assets/images/dark-loader.gif');
+  background-image: url('../images/dark-loader.gif');
 } */
 .loading-progress .caption {
   background-color: #fff;
@@ -195,7 +195,7 @@ a.disabled, .cmd.disabled {
   width: 100%;
   height: 100%;
   background-size: contain;
-  background-image: url('https://stephanieotteson.com/wp-content/plugins/interactive-3d-flipbook-powered-physics-engine/assets/images/page-dark-loader.gif');
+  background-image: url('../images/page-dark-loader.gif');
 } */
 
 .user-message {
