@@ -3,6 +3,8 @@ import ctEvents from 'ct-events'
 
 import cachedFetch from '@creative-themes/wordpress-helpers/cached-fetch'
 
+import { syncVideoDecorations } from './video-decorations'
+
 let originalImageUpdate = null
 
 function isTouchDevice() {
@@ -53,6 +55,8 @@ const replaceFirstImage = ({ container, image }) => {
 			)
 		}
 	})
+
+	syncVideoDecorations({ containers: containersToReplace, image })
 
 	containersToReplace.map((imgContainer) => {
 		if (imgContainer.href) {
@@ -385,7 +389,8 @@ export const mount = (el) => {
 							}
 
 							return (
-								variation.blocksy_gallery_source === 'default'
+								!variation.gallery_image_ids ||
+								variation.gallery_image_ids.length === 0
 							)
 						}
 					)
@@ -402,7 +407,7 @@ export const mount = (el) => {
 			return
 		}
 
-		const acceptHtml = (html, style) => {
+		const acceptHtml = (html) => {
 			// Build the fresh gallery markup as real nodes in a detached buffer,
 			// so we can move the real (plugin-mutated) foreign nodes across
 			// instead of recreating everything from an HTML string and orphaning
@@ -419,6 +424,9 @@ export const mount = (el) => {
 			)
 
 			if (oldContainer && newContainer) {
+				const ownedGalleryContainers =
+					'.flexy-container, .container-image-and-badge, .ct-stacked-gallery-container'
+
 				// Foreign = nodes Blocksy didn't render — markup other plugins
 				// inject into the gallery. The concrete case this solves is YITH
 				// WooCommerce Badge Management: it adds `.yith-wcbm-badge` nodes
@@ -431,14 +439,15 @@ export const mount = (el) => {
 				//
 				// Blocksy's own gallery nodes are: `.flexy-container` and its
 				// `flexy-*` children (`.flexy`, `.flexy-pills`, `.flexy-arrow-*`),
-				// the `.woocommerce-product-gallery__trigger` lightbox link, and
-				// the single-image `<figure>`. Everything else is foreign. YITH
-				// may also wrap the image+badges in `.container-image-and-badge`,
-				// so collectForeign() recurses into that (and `.flexy-container`)
-				// to reach foreign nodes wherever they sit.
+				// the stacked-gallery wrapper, the `.woocommerce-product-gallery__trigger`
+				// lightbox link, and the single-image `<figure>`. Everything else
+				// is foreign. YITH may also wrap the image+badges in
+				// `.container-image-and-badge`, so collectForeign() recurses into
+				// Blocksy-owned gallery containers to reach foreign nodes wherever
+				// they sit.
 				const isForeign = (el) =>
 					!el.matches(
-						'.flexy-container, .container-image-and-badge, .woocommerce-product-gallery__trigger, figure'
+						`${ownedGalleryContainers}, .woocommerce-product-gallery__trigger, figure`
 					) &&
 					![...el.classList].some((c) => c.indexOf('flexy') === 0)
 
@@ -447,11 +456,7 @@ export const mount = (el) => {
 
 					const scan = (node) => {
 						;[...node.children].forEach((child) => {
-							if (
-								child.matches(
-									'.flexy-container, .container-image-and-badge'
-								)
-							) {
+							if (child.matches(ownedGalleryContainers)) {
 								scan(child)
 								return
 							}
@@ -478,12 +483,18 @@ export const mount = (el) => {
 				oldContainer.replaceWith(newContainer)
 			}
 
-			currentVariation
-				.closest('.product')
-				.classList.remove('thumbs-left', 'thumbs-bottom')
+			currentVariation.removeAttribute('data-thumbs')
 
-			if (currentVariation.querySelector('.flexy-container')) {
-				currentVariation.closest('.product').classList.add(style)
+			const incomingGallery = buffer.querySelector(
+				'.woocommerce-product-gallery'
+			)
+
+			if (
+				currentVariation.dataset.gallery === 'default' &&
+				incomingGallery &&
+				incomingGallery.dataset.thumbs
+			) {
+				currentVariation.dataset.thumbs = incomingGallery.dataset.thumbs
 			}
 
 			currentVariation.hasLazyLoadClickHoverListener = false
@@ -498,10 +509,7 @@ export const mount = (el) => {
 		}
 
 		if (variation.blocksy_gallery_html) {
-			acceptHtml(
-				variation.blocksy_gallery_html,
-				variation.blocksy_gallery_style
-			)
+			acceptHtml(variation.blocksy_gallery_html)
 
 			return
 		}
@@ -524,7 +532,7 @@ export const mount = (el) => {
 					return
 				}
 
-				acceptHtml(data.html, data.blocksy_gallery_style)
+				acceptHtml(data.html)
 			})
 	}
 }

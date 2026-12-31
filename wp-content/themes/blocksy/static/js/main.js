@@ -84,6 +84,15 @@ let allFrontendEntryPoints = [
 	},
 
 	{
+		els: [
+			'*:has(> .ct-tooltip):not([class*="ct-price-filter-range-handle"])',
+			'.ct-price-filter-slider input[type="range"]'
+		],
+		load: () => import('./frontend/tooltip'),
+		trigger: ['hover']
+	},
+
+	{
 		els: () => {
 			const popperEls = [
 				'.ct-language-switcher > .ct-active-language',
@@ -102,7 +111,16 @@ let allFrontendEntryPoints = [
 			return popperEls
 		},
 		load: () => import('./frontend/popper-elements'),
-		trigger: ['hover-with-click']
+		trigger: [
+			{
+				id: 'hover-with-click',
+				preventTouchNavigation: true,
+				ignoredEls: [
+					'#offcanvas',
+					'.ct-header-cart:has(> .ct-cart-content[data-count="0"])'
+				]
+			}
+		]
 	},
 
 	{

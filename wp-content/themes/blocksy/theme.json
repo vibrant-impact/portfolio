@@ -1,8 +1,12 @@
 {
-	"version": 2,
+	"version": 3,
 
 
 	"settings": {
+		"viewport": {
+			"mobile": "689.98px",
+			"tablet": "999.98px"
+		},
 
 		"appearanceTools": true,
 
@@ -28,6 +32,7 @@
 
 		"typography": {
 			"fluid": true,
+			"defaultFontSizes": false,
 			"fontSizes": [
 				{
 					"fluid": false,
@@ -72,25 +77,30 @@
 		"elements": {
 			"link": {
 				"typography": { 
-					"textDecoration": false 
+					"textDecoration": "" 
 				}
 			},
 			"button": {
 				"spacing": {
-					"padding": false
+					"padding": {
+						"top": "",
+						"right": "",
+						"bottom": "",
+						"left": ""
+					}
 				},
 				"border": {
-					"width": false
+					"width": ""
 				},
 				"color": {
-					"background": false,
-					"text": false
+					"background": "",
+					"text": ""
 				},
 				"typography": {
-					"fontFamily": false,
-					"fontSize": false,
-					"lineHeight": false,
-					"textDecoration": false
+					"fontFamily": "",
+					"fontSize": "",
+					"lineHeight": "",
+					"textDecoration": ""
 				}
 			}
 		},

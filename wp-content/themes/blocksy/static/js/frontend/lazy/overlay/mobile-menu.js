@@ -1,3 +1,5 @@
+import { whenTransitionEnds } from '../../helpers/when-transition-ends'
+
 const activateSubMenu = (container) => {
 	const subMenu = container.querySelector('ul')
 
@@ -38,6 +40,13 @@ const deactivateSubMenu = (container, cb) => {
 	})
 }
 
+const markAsCollapsed = (container) => {
+	const arrow = container.querySelector('.ct-toggle-dropdown-mobile')
+
+	arrow.setAttribute('aria-expanded', 'false')
+	arrow.setAttribute('aria-label', ct_localizations.expand_submenu)
+}
+
 const handleContainer = (container) => {
 	if (!container) {
 		return
@@ -46,16 +55,18 @@ const handleContainer = (container) => {
 	const arrow = container.querySelector('.ct-toggle-dropdown-mobile')
 
 	if (container.classList.contains('dropdown-active')) {
-		arrow.setAttribute('aria-expanded', 'false')
-		arrow.setAttribute('aria-label', ct_localizations.expand_submenu)
+		markAsCollapsed(container)
 
 		deactivateSubMenu(container, () => {
 			container.classList.toggle('dropdown-active')
 			;[
 				...container.querySelectorAll(
 					'.menu-item-has-children.dropdown-active, .page_item_has_children.dropdown-active'
-				),
-			].map((el) => el.classList.remove('dropdown-active'))
+				)
+			].map((el) => {
+				el.classList.remove('dropdown-active')
+				markAsCollapsed(el)
+			})
 		})
 	} else {
 		arrow.setAttribute('aria-expanded', 'true')
@@ -100,19 +111,4 @@ export const mount = (arrow) => {
 			arrow.closest('.menu-item-has-children, .page_item_has_children')
 		)
 	})
-}
-
-function whenTransitionEnds(el, cb) {
-	const end = () => {
-		el.removeEventListener('transitionend', onEnd)
-		cb()
-	}
-
-	const onEnd = (e) => {
-		if (e.target === el) {
-			end()
-		}
-	}
-
-	el.addEventListener('transitionend', onEnd)
 }
