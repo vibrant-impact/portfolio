@@ -1,39 +1,39 @@
 # Stephanie Otteson | Creative Developer & Designer
-**Graphic Design Graduate | Coding Student | AI Enthusiast**
+**Graphic Design Graduate | Mobile & Web Developer (AI-Assisted) | Vibrant Impact**
 
-Welcome to my professional portfolio. This repository serves as the live deployment of my work, showcasing a fusion of high-end brand identity, technical packaging design, and custom frontend development.
+Welcome to my professional portfolio repository. This repo serves as the live GitHub Pages deployment of my work, uniting brand identity, UI/UX prototyping, full-stack web apps, and mobile/creative coding.
 
 ## 🚀 [View My Live Portfolio](https://stephanieotteson.com/)
 
 ---
 
 ## 🛠️ The Tech Stack
-This portfolio is built using a "Decoupled CMS" approach to ensure maximum performance, security, and version control.
+Built with a decoupled static-export workflow for speed, security, and clean version control:
 
-* **Design & CMS:** Developed using WordPress and Elementor for high-fidelity visual control.
-* **Static Generation:** Deployed via **Simply Static** to convert dynamic PHP into high-performance, lightweight HTML/CSS/JS.
-* **Deployment:** Hosted on **GitHub Pages** for seamless integration with my development workflow.
-* **Coding Standards:** Adherence to **camelCase** naming conventions and semantic HTML5/CSS Grid structures.
+- **CMS & Theme:** WordPress (LocalWP) with the **Blocksy** theme and **Elementor**, paired with custom neon-accented CSS and interactive widgets.
+- **Static Generation:** Exported via **Simply Static** from dynamic WordPress into lightweight HTML, CSS, and JavaScript.
+- **Deployment:** Hosted on **GitHub Pages** (`stephanieotteson.com`) with automated/repo-backed releases.
+- **Coding Standards:** Semantic HTML5, CSS Grid/Flexbox, explicit hex color tokens, and `camelCase` naming conventions.
 
 ---
 
-## 📂 Project Highlights (The Golden Six)
-1.  **Jophiel Beauty:** Technical print production and 360° shrink-wrap packaging.
-2.  **Chinook Legacy Builders:** Comprehensive brand architecture and systemic guidelines.
-3.  **Rendered Reality:** Editorial design prototype focusing on complex typography.
-4.  **Web Systems Suite:** Real-world Wix implementation (Electrek) vs. Hand-coded HTML/CSS (Cloudgarden).
-5.  **Sacred Geometry App:** A JavaScript-driven tool for visual designers.
-6.  **Veyra Jewel:** Digital brand identity for AI-integrated music and video production.
+## 📂 Project Highlights
+1. **iMagica:** AI prompt marketplace with dynamic URL-parameter product views, debounced search/sorting, `localStorage` cart state, and Tech-Luxe Figma specs.
+2. **Vibrant Impact Poster Generator:** Web app integrating quotes, typography controls, and custom palettes.
+3. **Chinook Legacy Builders:** Comprehensive brand architecture, guidelines, and interactive presentation.
+4. **Web Systems Suite:** Real-world **Electrek** (`electrek.ca`) implementation alongside hand-coded **Cloudgarden Interiors** HTML/CSS work.
+5. **TrackTales & Creative Coding:** React/Next.js and Firebase wildlife storytelling alongside Java/Swift simulations and audio/visual experiments.
+6. **Discover Banff:** Kotlin and Jetpack Compose Android scavenger-hunt puzzle game on Google Play.
 
 ---
 
 ## 🎯 Career Goals
-I am currently refining my skills in JavaScript and Creative Coding in preparation for a professional internship move in **February 2027**. My goal is to bridge the gap between aesthetic excellence and technical execution to provide reliable, scalable digital solutions.
+Focused on full-stack frontend/mobile engineering, AI-integrated workflows, and design systems ahead of a **February 2027** internship move—bridging visual craft with dependable, maintainable code.
 
 ---
 
 ## 📫 Connect with Me
-- **LinkedIn:** [Your Link Here]
-- **Email:** [Your Email Here]
+- [LinkedIn Profile](https://www.linkedin.com/in/stephanie-otteson/)
+- [Email me](mailto:stephotteson@gmail.com)
 
 *“Building the bridge between high-end design and high-performance code.”*
