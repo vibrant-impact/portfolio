@@ -1,7 +1,3 @@
-import $ from 'jquery';
-import rafSchd from 'raf-schd';
-import { debounce } from 'throttle-debounce';
-
 import { PanelRow, TextControl } from '@wordpress/components';
 import { compose, withInstanceId } from '@wordpress/compose';
 import { withDispatch, withSelect } from '@wordpress/data';
@@ -9,6 +5,8 @@ import { PluginDocumentSettingPanel } from '@wordpress/editor';
 import { Component } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
+import rafSchd from 'raf-schd';
+import { debounce } from 'throttle-debounce';
 
 const { ajaxurl, VPGutenbergMetaVariables } = window;
 
@@ -16,18 +14,16 @@ const { ajaxurl, VPGutenbergMetaVariables } = window;
  * Component
  */
 class VpVideoComponent extends Component {
-	constructor( props ) {
-		super( props );
+	constructor(props) {
+		super(props);
 
 		this.state = {
 			oembedQuery: '',
 			oembedHTML: '',
 		};
 
-		this.maybePrepareOembed = debounce(
-			300,
-			rafSchd( this.maybePrepareOembed.bind( this ) )
-		);
+		this.prepareOembedFrame = rafSchd(this.maybePrepareOembed.bind(this));
+		this.maybePrepareOembed = debounce(300, this.prepareOembedFrame);
 	}
 
 	componentDidMount() {
@@ -38,75 +34,78 @@ class VpVideoComponent extends Component {
 		this.maybePrepareOembed();
 	}
 
+	componentWillUnmount() {
+		this.maybePrepareOembed.cancel({ upcomingOnly: true });
+		this.prepareOembedFrame.cancel();
+		this.oembedRequest?.controller.abort();
+		this.oembedRequest = null;
+	}
+
 	/**
 	 * Prepare oEmbed HTML.
 	 */
-	maybePrepareOembed() {
+	async maybePrepareOembed() {
 		const { oembedQuery, oembedHTML } = this.state;
 
-		const { getMeta, postFormat } = this.props;
+		const { postFormat, videoUrl } = this.props;
 
-		if ( postFormat !== 'video' ) {
+		if (postFormat !== 'video' || !videoUrl) {
+			this.oembedRequest?.controller.abort();
+			this.oembedRequest = null;
+			if (oembedQuery || oembedHTML) {
+				this.setState({ oembedQuery: '', oembedHTML: '' });
+			}
 			return;
 		}
 
-		const videoUrl = getMeta( '_vp_format_video_url' );
-
-		if ( oembedQuery === videoUrl ) {
+		if (oembedQuery === videoUrl || this.oembedRequest?.url === videoUrl) {
 			return;
 		}
 
-		// Abort AJAX.
-		if ( this.oembedAjax && this.oembedAjax.abort ) {
-			this.oembedAjax.abort();
-		}
+		this.oembedRequest?.controller.abort();
+		const request = { url: videoUrl, controller: new AbortController() };
+		this.oembedRequest = request;
 
-		if ( ! oembedQuery && oembedHTML ) {
-			this.setState( {
-				oembedHTML: '',
-			} );
-			return;
-		}
-
-		this.oembedAjax = $.ajax( {
-			url: ajaxurl,
+		const data = await fetch(ajaxurl, {
 			method: 'POST',
-			dataType: 'json',
-			data: {
+			body: new URLSearchParams({
 				action: 'vp_find_oembed',
 				q: videoUrl,
 				nonce: VPGutenbergMetaVariables.nonce,
-			},
-			complete: ( data ) => {
-				const json = data.responseJSON;
-				const newState = {
-					oembedQuery: videoUrl,
-					oembedHTML: '',
-				};
+			}),
+			signal: request.controller.signal,
+		})
+			.then((response) => response.json())
+			.catch(() => null);
 
-				if ( json && typeof json.html !== 'undefined' ) {
-					newState.oembedHTML = json.html;
-				}
-				this.setState( newState );
-
-				this.oembedAjax = null;
-			},
-		} );
+		if (this.oembedRequest !== request) {
+			return;
+		}
+		this.oembedRequest = null;
+		if (
+			this.props.postFormat === 'video' &&
+			this.props.videoUrl === videoUrl
+		) {
+			this.setState({
+				oembedQuery: videoUrl,
+				oembedHTML: typeof data?.html === 'string' ? data.html : '',
+			});
+		}
 	}
 
 	render() {
-		const { getMeta, postFormat, updateMeta } = this.props;
+		const { postFormat, updateMeta, videoUrl } = this.props;
 
 		const { oembedHTML } = this.state;
 
-		if ( postFormat !== 'video' ) {
+		if (postFormat !== 'video') {
 			return null;
 		}
 
 		return (
 			<PluginDocumentSettingPanel
 				name="VPVideo"
-				title={ __( 'Video', 'visual-portfolio' ) }
+				title={__('Video', 'visual-portfolio')}
 				icon={
 					<svg
 						width="14"
@@ -133,40 +132,39 @@ class VpVideoComponent extends Component {
 			>
 				<PanelRow>
 					<p className="description">
-						{ sprintf(
+						{sprintf(
+							// translators: %s: plugin name.
 							__(
 								'Video will be used in %s layouts only. Full list of supported links',
 								'visual-portfolio'
 							),
 							VPGutenbergMetaVariables.plugin_name
-						) }
+						)}
 						&nbsp;
 						<a
 							href="https://www.visualportfolio.com/docs/projects/project-formats/#supported-video-platforms"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{ __( 'see here', 'visual-portfolio' ) }
+							{__('see here', 'visual-portfolio')}
 						</a>
 					</p>
 				</PanelRow>
 				<PanelRow>
 					<TextControl
-						label={ __( 'Video URL', 'visual-portfolio' ) }
-						value={ getMeta( '_vp_format_video_url' ) || '' }
-						onChange={ ( val ) => {
-							updateMeta( '_vp_format_video_url', val );
-						} }
+						label={__('Video URL', 'visual-portfolio')}
+						value={videoUrl || ''}
+						onChange={(val) => {
+							updateMeta('_vp_format_video_url', val);
+						}}
 						type="url"
 						placeholder="https://"
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
 					/>
 				</PanelRow>
 				<PanelRow>
 					<div
 						className="vp-oembed-preview"
-						dangerouslySetInnerHTML={ { __html: oembedHTML } }
+						dangerouslySetInnerHTML={{ __html: oembedHTML }}
 					/>
 				</PanelRow>
 			</PluginDocumentSettingPanel>
@@ -174,27 +172,28 @@ class VpVideoComponent extends Component {
 	}
 }
 
-const VpVideo = compose( [
-	withSelect( ( select ) => ( {
-		getMeta( name ) {
-			const meta =
-				select( 'core/editor' ).getEditedPostAttribute( 'meta' ) || {};
-			return meta[ name ];
+const VpVideo = compose([
+	withSelect((select) => {
+		const { getEditedPostAttribute } = select('core/editor');
+		const meta = getEditedPostAttribute('meta') || {};
+
+		return {
+			postFormat: getEditedPostAttribute('format'),
+			videoUrl: meta._vp_format_video_url,
+		};
+	}),
+	withDispatch((dispatch) => ({
+		updateMeta(name, val) {
+			dispatch('core/editor').editPost({ meta: { [name]: val } });
 		},
-		postFormat: select( 'core/editor' ).getEditedPostAttribute( 'format' ),
-	} ) ),
-	withDispatch( ( dispatch ) => ( {
-		updateMeta( name, val ) {
-			dispatch( 'core/editor' ).editPost( { meta: { [ name ]: val } } );
-		},
-	} ) ),
+	})),
 	withInstanceId,
-] )( VpVideoComponent );
+])(VpVideoComponent);
 
 // Check if editPost available.
 // For example, on the Widgets screen this variable is not defined.
-if ( wp.editPost ) {
-	registerPlugin( 'vp-video', {
+if (wp.editPost) {
+	registerPlugin('vp-video', {
 		render: VpVideo,
-	} );
+	});
 }

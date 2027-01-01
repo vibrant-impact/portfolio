@@ -2,9 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "visual-portfolio/loop",
+	"editorScript": "visual-portfolio-gutenberg",
 	"category": "media",
-	"title": "Gallery Loop (Experimental)",
-	"description": "Display gallery loop. Block is experimental and will change in future releases. Please use with caution.",
+	"title": "Gallery Loop",
+	"description": "Displays images, posts or other content as a gallery in a grid, masonry, tiles, justified or carousel layout.",
 	"keywords": [
 		"gallery",
 		"images",
@@ -16,18 +17,27 @@
 	],
 	"textdomain": "visual-portfolio",
 	"attributes": {
-		"layout": { "type": "string", "default": "default" },
-		"block_id": { "type": "string" },
-		"queryType": { "type": "string", "default": "posts" },
+		"block_id": {
+			"type": "string"
+		},
+		"queryId": {
+			"type": "number"
+		},
+		"queryType": {
+			"type": "string",
+			"default": "posts"
+		},
 		"baseQuery": {
 			"type": "object",
 			"default": {
 				"perPage": 6,
-				"maxPages": 1
+				"maxPages": 1,
+				"maxPagesLimit": 0
 			}
 		},
 		"postsQuery": {
 			"type": "object",
+			"role": "content",
 			"default": {
 				"source": "portfolio",
 				"postTypesSet": ["post"],
@@ -39,11 +49,18 @@
 				"taxonomies": [],
 				"taxonomiesRelation": "or",
 				"avoidDuplicates": false,
+				"excludeCurrent": false,
+				"keyword": "",
+				"sticky": "",
+				"authors": [],
+				"formats": [],
+				"excludeTaxonomies": [],
 				"customQuery": ""
 			}
 		},
 		"imagesQuery": {
 			"type": "object",
+			"role": "content",
 			"default": {
 				"images": [],
 				"categories": [],
@@ -53,16 +70,49 @@
 				"descriptionsSource": "custom"
 			}
 		},
-		"customCss": { "type": "string", "default": "" },
-		"previewImageExample": { "type": "string", "default": "" },
-		"setupWizard": { "type": "string", "default": "" }
+		"sourceQuery": {
+			"type": "object",
+			"role": "content",
+			"default": {}
+		},
+		"lightbox": {
+			"type": "object",
+			"default": {}
+		},
+		"preview_image_example": {
+			"type": "string",
+			"default": ""
+		},
+		"previewLayout": {
+			"type": "string",
+			"default": "default"
+		},
+		"startLayout": {
+			"type": "string"
+		},
+		"extensions": {
+			"type": "object",
+			"default": {}
+		},
+		"savedLayout": {
+			"type": "object"
+		},
+		"templateLock": {
+			"type": ["string", "boolean"],
+			"enum": ["all", "insert", "contentOnly", false]
+		}
 	},
+	"style": "visual-portfolio-block-loop",
+	"viewScriptModule": "visual-portfolio-block-loop-view",
 	"supports": {
 		"html": false,
 		"className": false,
 		"anchor": true,
+		"interactivity": true,
 		"align": ["wide", "full"],
-		"layout": true,
+		"layout": {
+			"allowEditing": false
+		},
 		"typography": {
 			"fontSize": true,
 			"lineHeight": true,
@@ -72,12 +122,16 @@
 			"__experimentalTextTransform": true,
 			"__experimentalTextDecoration": true,
 			"__experimentalLetterSpacing": true,
-			"__experimentalDefaultControls": { "fontSize": true }
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
 		},
 		"spacing": {
 			"margin": true,
 			"padding": true,
-			"blockGap": { "__experimentalDefault": "1.25em" },
+			"blockGap": {
+				"__experimentalDefault": "1.25em"
+			},
 			"__experimentalDefaultControls": {
 				"blockGap": true,
 				"padding": false,
@@ -91,17 +145,21 @@
 			"style": true
 		}
 	},
+	"selectors": { "root": ".vp-block-loop" },
 	"example": {
 		"attributes": {
-			"preview_image_example": true,
-			"layout": "justified"
+			"preview_image_example": "true",
+			"previewLayout": "justified"
 		}
 	},
 	"providesContext": {
+		"vp/queryId": "queryId",
 		"vp/queryType": "queryType",
 		"vp/baseQuery": "baseQuery",
 		"vp/postsQuery": "postsQuery",
-		"vp/imagesQuery": "imagesQuery"
-	},
-	"viewScript": "visual-portfolio-block-loop"
+		"vp/imagesQuery": "imagesQuery",
+		"vp/sourceQuery": "sourceQuery",
+		"vp/blockId": "block_id",
+		"vp/lightbox": "lightbox"
+	}
 }

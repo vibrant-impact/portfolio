@@ -1,0 +1,199 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "visual-portfolio/item-template",
+	"editorScript": "visual-portfolio-gutenberg",
+	"title": "Gallery Item Template",
+	"category": "media",
+	"description": "Contains the block elements used to render a gallery item, like the image, title, description and more.",
+	"ancestor": ["visual-portfolio/loop"],
+	"textdomain": "visual-portfolio",
+	"attributes": {
+		"layout": {
+			"type": "object",
+			"default": { "type": "flex" }
+		},
+		"layoutType": {
+			"type": "string",
+			"default": "grid",
+			"enum": ["grid", "masonry", "tiles", "justified", "carousel"]
+		},
+		"layoutColumnsMode": {
+			"type": "string",
+			"default": "auto",
+			"enum": ["auto", "manual"]
+		},
+		"layoutColumnCount": {
+			"type": "number",
+			"default": 3
+		},
+		"layoutColumnCountTablet": {
+			"type": "number",
+			"default": 0
+		},
+		"layoutColumnCountMobile": {
+			"type": "number",
+			"default": 0
+		},
+		"layoutMinimumColumnWidth": {
+			"type": "string",
+			"default": "16rem"
+		},
+		"layoutAutoFit": {
+			"type": "boolean",
+			"default": false
+		},
+		"layoutTiles": {
+			"type": "string",
+			"default": "3|1,1|"
+		},
+		"layoutTilesTablet": {
+			"type": "string",
+			"default": ""
+		},
+		"layoutTilesMobile": {
+			"type": "string",
+			"default": ""
+		},
+		"verticalAlignment": {
+			"type": "string",
+			"enum": ["top", "center", "bottom"]
+		},
+		"justifiedRowHeight": {
+			"type": "number",
+			"default": 320
+		},
+		"justifiedRowHeightTolerance": {
+			"type": "number",
+			"default": 0.25
+		},
+		"justifiedMaxRowsCount": {
+			"type": "number",
+			"default": 0
+		},
+		"justifiedLastRow": {
+			"type": "string",
+			"default": "left",
+			"enum": ["left", "center", "right", "justify", "hide"]
+		},
+		"carouselAutoWidth": {
+			"type": "boolean",
+			"default": false
+		},
+		"carouselSnapAlign": {
+			"type": "string",
+			"default": "start",
+			"enum": ["start", "center"]
+		},
+		"carouselFreeScroll": {
+			"type": "boolean",
+			"default": false
+		},
+		"carouselEffect": {
+			"type": "string",
+			"default": "none"
+		},
+		"carouselRepeat": {
+			"type": "boolean",
+			"default": false
+		},
+		"carouselAutoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"carouselAutoplayDelay": {
+			"type": "number",
+			"default": 5
+		},
+		"carouselPeek": {
+			"type": "number",
+			"default": 0
+		},
+		"carouselEdgeFade": {
+			"type": "boolean",
+			"default": false
+		},
+		"carouselContainer": {
+			"type": "string",
+			"default": "none",
+			"enum": ["none", "content", "wide", "custom"]
+		},
+		"carouselContainerWidth": {
+			"type": "string",
+			"default": "1200px"
+		},
+		"carouselSlideHeight": {
+			"type": "string",
+			"default": ""
+		},
+		"carouselStretchSlides": {
+			"type": "boolean",
+			"default": false
+		},
+		"carouselSlidesPerGroup": {
+			"type": "number",
+			"default": 1
+		},
+		"extensions": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"anchor": true,
+		"interactivity": true,
+		"color": {
+			"text": true,
+			"gradients": true,
+			"__experimentalDefaultControls": {
+				"text": true,
+				"background": true
+			}
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalFontStyle": true,
+			"__experimentalFontWeight": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalTextTransform": true,
+			"__experimentalWritingMode": true,
+			"__experimentalDefaultControls": { "fontSize": true }
+		},
+		"spacing": {
+			"padding": true,
+			"margin": ["top", "bottom"],
+			"blockGap": ["horizontal", "vertical"],
+			"__experimentalDefaultControls": {
+				"blockGap": true
+			}
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"color": true,
+			"width": true,
+			"style": true
+		}
+	},
+	"usesContext": [
+		"vp/queryId",
+		"vp/previewQuery",
+		"vp/queryType",
+		"vp/baseQuery",
+		"vp/postsQuery",
+		"vp/imagesQuery",
+		"vp/sourceQuery",
+		"vp/blockId",
+		"vp/lightbox"
+	],
+	"providesContext": {
+		"vp/layoutType": "layoutType",
+		"vp/layoutColumns": "layoutColumnCount"
+	},
+	"style": "visual-portfolio-block-item-template",
+	"editorStyle": "visual-portfolio-block-item-template-editor"
+}

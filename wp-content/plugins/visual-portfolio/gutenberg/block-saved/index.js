@@ -9,11 +9,12 @@ import edit from './edit';
 import save from './save';
 import transforms from './transforms';
 
-const { name, title } = metadata;
+const { name } = metadata;
+const legacyBlockName = 'nk/visual-portfolio';
 
 const settings = {
 	icon: {
-		foreground: '#2540CC',
+		foreground: '#757575',
 		src: <BlockIcon width="20" height="20" />,
 	},
 	edit,
@@ -21,13 +22,27 @@ const settings = {
 	transforms,
 };
 
-registerBlockType( name, settings );
+registerBlockType(name, {
+	...settings,
+	// A new one starts wide, as the Gallery Loop does. The entry is active, so the
+	// editor counts its use.
+	variations: [
+		{
+			name: 'saved',
+			isDefault: true,
+			scope: ['inserter'],
+			attributes: { align: 'wide' },
+			isActive: () => true,
+		},
+	],
+});
 
 // Fallback.
-registerBlockType( 'nk/visual-portfolio', {
+registerBlockType(legacyBlockName, {
 	...settings,
-	title,
-	name: 'nk/visual-portfolio',
+	apiVersion: metadata.apiVersion,
+	category: metadata.category,
+	keywords: metadata.keywords,
 	attributes: {
 		id: {
 			type: 'string',
@@ -42,12 +57,12 @@ registerBlockType( 'nk/visual-portfolio', {
 			type: 'string',
 		},
 	},
-	edit: ( props ) => {
-		const { replaceBlocks } = useDispatch( 'core/block-editor' );
+	edit: (props) => {
+		const { replaceBlocks } = useDispatch('core/block-editor');
 
 		replaceBlocks(
-			[ props.clientId ],
-			createBlock( 'visual-portfolio/saved', props.attributes || {} )
+			[props.clientId],
+			createBlock(name, props.attributes || {})
 		);
 
 		return null;
@@ -56,4 +71,4 @@ registerBlockType( 'nk/visual-portfolio', {
 		...metadata.supports,
 		inserter: false,
 	},
-} );
+});

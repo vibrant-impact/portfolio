@@ -1,0 +1,89 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "visual-portfolio/item-read-more",
+	"editorScript": "visual-portfolio-gutenberg",
+	"title": "Gallery Item Read More",
+	"category": "media",
+	"description": "Displays a link to the gallery item.",
+	"ancestor": ["visual-portfolio/item-template"],
+	"textdomain": "visual-portfolio",
+	"usesContext": [
+		"vp/itemTitle",
+		"vp/itemUrl",
+		"vp/itemPopupData",
+		"vp/queryType"
+	],
+	"attributes": {
+		"text": {
+			"type": "string"
+		},
+		"showArrow": {
+			"type": "boolean",
+			"default": false
+		},
+		"clickAction": {
+			"type": "string",
+			"default": "url"
+		},
+		"rel": {
+			"type": "string",
+			"default": ""
+		},
+		"linkTarget": {
+			"type": "string",
+			"default": "_self"
+		},
+		"extensions": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"styles": [
+		{
+			"name": "fill",
+			"label": "Fill"
+		},
+		{
+			"name": "outline",
+			"label": "Outline"
+		}
+	],
+	"example": {
+		"attributes": { "text": "Read more" },
+		"viewportWidth": 350
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"text": true,
+			"gradients": true,
+			"link": true,
+			"__experimentalDefaultControls": {
+				"text": true,
+				"background": true
+			}
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"__experimentalFontFamily": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalFontStyle": true,
+			"__experimentalFontWeight": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalTextTransform": true,
+			"__experimentalWritingMode": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"style": "visual-portfolio-block-item-read-more"
+}

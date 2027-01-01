@@ -2,8 +2,9 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "visual-portfolio/block",
+	"editorScript": "visual-portfolio-gutenberg",
 	"category": "media",
-	"title": "Visual Portfolio",
+	"title": "Visual Portfolio (Legacy)",
 	"description": "Display galleries, posts and portfolio grids.",
 	"keywords": ["gallery", "images", "posts", "portfolio", "vpf"],
 	"textdomain": "visual-portfolio",
@@ -13,11 +14,5 @@
 		"className": false,
 		"html": false,
 		"align": ["wide", "full"]
-	},
-	"usesContext": [
-		"vp/queryType",
-		"vp/baseQuery",
-		"vp/postsQuery",
-		"vp/imagesQuery"
-	]
+	}
 }

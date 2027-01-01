@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "visual-portfolio/item-author",
+	"editorScript": "visual-portfolio-gutenberg",
+	"title": "Gallery Item Author",
+	"category": "media",
+	"description": "Displays the author of a gallery item.",
+	"ancestor": ["visual-portfolio/item-template"],
+	"textdomain": "visual-portfolio",
+	"usesContext": [
+		"vp/itemPostId",
+		"vp/itemAuthor",
+		"vp/itemAuthorUrl",
+		"vp/itemAuthorAvatar"
+	],
+	"attributes": {
+		"prefix": {
+			"type": "string"
+		},
+		"showAvatar": {
+			"type": "boolean",
+			"default": false
+		},
+		"avatarSize": {
+			"type": "number",
+			"default": 24
+		},
+		"isLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"rel": {
+			"type": "string",
+			"attribute": "rel",
+			"default": ""
+		},
+		"linkTarget": {
+			"type": "string",
+			"default": "_self"
+		},
+		"extensions": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"example": {
+		"viewportWidth": 350
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"text": true,
+			"gradients": true,
+			"link": true,
+			"__experimentalDefaultControls": {
+				"text": true,
+				"background": true
+			}
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"__experimentalFontFamily": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalFontStyle": true,
+			"__experimentalFontWeight": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalTextTransform": true,
+			"__experimentalWritingMode": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"style": "visual-portfolio-block-item-author"
+}

@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "visual-portfolio/item-title",
+	"editorScript": "visual-portfolio-gutenberg",
+	"title": "Gallery Item Title",
+	"category": "media",
+	"description": "Displays the title of a gallery item.",
+	"ancestor": ["visual-portfolio/item-template"],
+	"textdomain": "visual-portfolio",
+	"usesContext": [
+		"vp/itemTitle",
+		"vp/itemNumber",
+		"vp/itemUrl",
+		"vp/itemPopupData",
+		"vp/queryType"
+	],
+	"attributes": {
+		"level": {
+			"type": "number",
+			"default": 3
+		},
+		"levelOptions": {
+			"type": "array"
+		},
+		"clickAction": {
+			"type": "string"
+		},
+		"isLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"rel": {
+			"type": "string",
+			"attribute": "rel",
+			"default": ""
+		},
+		"linkTarget": {
+			"type": "string",
+			"default": "_self"
+		},
+		"extensions": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"styles": [
+		{ "name": "vp-underline", "label": "Animated underline" },
+		{ "name": "vp-numbered", "label": "Numbered (legacy)" }
+	],
+	"example": {
+		"viewportWidth": 350
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"text": true,
+			"gradients": true,
+			"link": true,
+			"__experimentalDefaultControls": {
+				"text": true,
+				"background": true
+			}
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"__experimentalFontFamily": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalFontStyle": true,
+			"__experimentalFontWeight": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalTextTransform": true,
+			"__experimentalWritingMode": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"style": "visual-portfolio-block-item-title"
+}
