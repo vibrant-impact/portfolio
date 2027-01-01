@@ -32,7 +32,7 @@
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
 </style>
-<link rel="stylesheet" id="blocksy-dynamic-global-css" href="https://stephanieotteson.com/wp-content/uploads/blocksy/css/global.css?ver=62999" media="all">
+<link rel="stylesheet" id="blocksy-dynamic-global-css" href="https://stephanieotteson.com/wp-content/uploads/blocksy/css/global.css?ver=66873" media="all">
 <link rel="stylesheet" id="visual-portfolio-css" href="https://stephanieotteson.com/wp-content/plugins/visual-portfolio/build/assets/css/main.css?ver=1798763225" media="all">
 <link rel="stylesheet" id="fancybox-css" href="https://stephanieotteson.com/wp-content/plugins/visual-portfolio/assets/vendor/fancybox/dist/jquery.fancybox.min.css?ver=3.5.7" media="all">
 <link rel="stylesheet" id="visual-portfolio-popup-fancybox-css" href="https://stephanieotteson.com/wp-content/plugins/visual-portfolio/build/assets/css/popup-fancybox.css?ver=1798763225" media="all">
@@ -107,6 +107,10 @@ var VPData = {"version":"4.1.0","pro":false,"buildUrl":"https:\/\/stephanieottes
 <link rel="apple-touch-icon" href="https://stephanieotteson.com/wp-content/uploads/2026/01/cropped-bluegreenlogo-180x180.png">
 <meta name="msapplication-TileImage" content="https://stephanieotteson.com/wp-content/uploads/2026/01/cropped-bluegreenlogo-270x270.png">
 <style id="wp-custom-css">
+/* ==========================================================================
+   Icon Boxes & Project Cards
+   ========================================================================== */
+
 /* main icon boxes */
 .ct-hover-box {
 	transition: all 0.2s ease !important;
@@ -119,14 +123,12 @@ var VPData = {"version":"4.1.0","pro":false,"buildUrl":"https:\/\/stephanieottes
 .ct-hover-box:hover p,
 .ct-hover-box:hover h3,
 .ct-hover-box:hover .elementor-counter span {
-	color: var(--theme-palette-color-8) !important 
+	color: var(--theme-palette-color-8) !important;
 }
 
-.ct-hover-box:hover svg { 
-	fill: var(--theme-palette-color-2) !important
+.ct-hover-box:hover svg {
+	fill: var(--theme-palette-color-2) !important;
 }
-
-
 
 /* project cards */
 [data-cards="cover"] .entry-title a,
@@ -136,6 +138,9 @@ var VPData = {"version":"4.1.0","pro":false,"buildUrl":"https:\/\/stephanieottes
 	background: #000;
 }
 
+/* ==========================================================================
+   Contact Form & Radio Controls
+   ========================================================================== */
 
 /* contact form */
 .wpforms-container .wpforms-field {
@@ -160,12 +165,6 @@ var VPData = {"version":"4.1.0","pro":false,"buildUrl":"https:\/\/stephanieottes
 	display: none !important;
 }
 
-.radio-buttons li label:hover,
-.radio-buttons input:checked ~ label {
-	color: #fff;
-	background: var(--theme-palette-color-1);
-}
-
 .radio-buttons li label {
 	display: flex;
 	font-size: 18px;
@@ -176,368 +175,348 @@ var VPData = {"version":"4.1.0","pro":false,"buildUrl":"https:\/\/stephanieottes
 	transition: background 0.2s ease, color 0.2s ease;
 }
 
+.radio-buttons li label:hover,
+.radio-buttons input:checked ~ label {
+	color: #fff;
+	background: var(--theme-palette-color-1);
+}
+
 .wpforms-submit {
 	margin-top: 30px;
-	
 	--theme-button-font-size: 20px;
 	--theme-button-font-weight: 800;
 	--theme-button-padding: 15px 100px;
 }
 
+/* ==========================================================================
+   Animated Borders, Typography & Mandala
+   ========================================================================== */
+
 /* Container for the light effect */
 .movingLight {
-    position: relative;
-    padding: 2px; /* This defines the thickness of the "light" */
-    background: rgba(0, 0, 0, 0.8); /* Match your dark theme background */
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 12px; /* Match this to your image corner radius */
+	position: relative;
+	padding: 2px; /* This defines the thickness of the "light" */
+	background: rgba(0, 0, 0, 0.8); /* Match your dark theme background */
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 12px; /* Match this to your image corner radius */
 }
 
 /* The "Light" that travels */
 .movingLight::before {
-    content: '';
-    position: absolute;
-    width: 200%;
-    height: 150%;
-    background: conic-gradient(
-        transparent, 
-        transparent, 
-        transparent, 
-        #00ffcc /* Your neon green color */
-    );
-    animation: rotateLight 6s linear infinite;
+	content: '';
+	position: absolute;
+	width: 200%;
+	height: 150%;
+	background: conic-gradient(
+		transparent,
+		transparent,
+		transparent,
+		#00ffcc /* Your neon green color */
+	);
+	animation: rotateLight 6s linear infinite;
 }
 
 /* The inner area that masks the light to show only the edge */
 .movingLight::after {
-    content: '';
-    position: absolute;
-    inset: 0.5px; /* Adjust this to make the light line thinner or thicker */
-
-    z-index: 0;
+	content: '';
+	position: absolute;
+	inset: 0.5px; /* Adjust this to make the light line thinner or thicker */
+	z-index: 0;
 }
 
 /* Ensure the image/content stays on top of the effect */
 .movingLight > * {
-    z-index: 1;
-}
-
-/* The Animation */
-@keyframes rotateLight {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+	z-index: 1;
 }
 
 /* Container for the light effect */
 .movingLightBorder {
-    position: relative;
-    padding: 2rem; 
-    background: rgba(0, 0, 0, 0.8); 
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 12px;
-
+	position: relative;
+	padding: 2rem;
+	background: rgba(0, 0, 0, 0.8);
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 12px;
 }
-
-
-/* Container for the light effect */
-.movingLightLeft {
-    position: relative;
-    padding: 2px; 
-    background: rgba(0, 0, 0, 0.8); 
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 12px; 
-}
-
-/* The "Light" that travels */
-.movingLightLeft::before {
-    content: '';
-    position: absolute;
-    width: 200%;
-    height: 150%;
-    background: conic-gradient(
-        transparent, 
-        transparent, 
-        transparent, 
-        #00ffcc 
-    );
-    /* Changed to 'reverse' or we can handle it in keyframes */
-    animation: rotateLight 6s linear infinite; 
-}
-
-
-    border-radius: 11px; /* Slightly less than the outer radius */
-    z-index: 0;
-}
-
-/* Ensure the content stays on top */
-.movingLightLeft > * {
-    z-index: 1;
-}
-
-/* Revised Animation: Reversed and starting from a different side */
-@keyframes rotateLight {
-    from {
-        /* Starting at 180 degrees flips the start position to the opposite side */
-        transform: rotate(180deg);
-    }
-    to {
-        /* Rotating to a negative value reverses the direction (Counter-Clockwise) */
-        transform: rotate(-180deg);
-    }
-}
-
-
-
-
-
-
-
 
 /* The "Light" that travels */
 .movingLightBorder::before {
-    content: '';
-    position: absolute;
-    width: 150%;
-    height: 150%;
-    background: conic-gradient(
-        transparent, 
-        transparent, 
-        transparent, 
-        #00ffcc /* Your neon green color */
-    );
-    animation: rotateLight 4s linear infinite;
+	content: '';
+	position: absolute;
+	width: 150%;
+	height: 150%;
+	background: conic-gradient(
+		transparent,
+		transparent,
+		transparent,
+		#00ffcc /* Your neon green color */
+	);
+	animation: rotateLight 4s linear infinite;
 }
 
 /* The inner area that masks the light to show only the edge */
 .movingLightBorder::after {
-    content: '';
-    position: absolute;
-    inset: 1px; /* Adjust this to make the light line thinner or thicker */
-    background: #1f1f1f; /* Match your Persona dark background exactly */
-    border-radius: 11px; /* Slightly smaller than the main container */
-    z-index: 0;
+	content: '';
+	position: absolute;
+	inset: 1px; /* Adjust this to make the light line thinner or thicker */
+	background: #1f1f1f; /* Match your Persona dark background exactly */
+	border-radius: 11px; /* Slightly smaller than the main container */
+	z-index: 0;
 }
 
 /* Ensure the image/content stays on top of the effect */
 .movingLightBorder > * {
-    z-index: 1;
+	z-index: 1;
 }
 
-/* The Animation */
-@keyframes rotateLight {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Container for the light effect */
+.movingLightLeft {
+	position: relative;
+	padding: 2px;
+	background: rgba(0, 0, 0, 0.8);
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 12px;
 }
 
+/* The "Light" that travels */
+.movingLightLeft::before {
+	content: '';
+	position: absolute;
+	width: 200%;
+	height: 150%;
+	background: conic-gradient(
+		transparent,
+		transparent,
+		transparent,
+		#00ffcc
+	);
+	/* Changed to 'reverse' or we can handle it in keyframes */
+	animation: rotateLight 6s linear infinite;
+}
 
+/* Preserved stray/orphaned rule from original paste */
+	border-radius: 11px; /* Slightly less than the outer radius */
+	z-index: 0;
 
-
-
-
-
-
-
-
+/* Ensure the content stays on top */
+.movingLightLeft > * {
+	z-index: 1;
+}
 
 .nameTitle {
-    display: inline-block; /* Required for transform to work */
-    transform: scaleY(2.0); /* 1.0 is normal, 1.2 is 20% taller */
-    transform-origin: bottom; /* Keeps the text on the baseline */
+	display: inline-block; /* Required for transform to work */
+	transform: scaleY(2.0); /* 1.0 is normal, 1.2 is 20% taller */
+	transform-origin: bottom; /* Keeps the text on the baseline */
 }
-
 
 /* Container for the Mandala */
 .sacredMandala {
-    position: relative;
-    width: 100%;
-    height: 100px;
-    margin: 50px auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    filter: drop-shadow(0 0 15px #00ffcc); /* Neon Glow */
+	position: relative;
+	width: 100%;
+	height: 100px;
+	margin: 50px auto;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	filter: drop-shadow(0 0 15px #00ffcc); /* Neon Glow */
 }
 
 /* Base Hexagon Shape */
 .sacredMandala::before,
 .sacredMandala::after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border: 1px solid #00ffcc;
-    border-radius: 50%; /* Organic Geometry */
-    animation: rotateMandala 10s linear infinite;
+	content: '';
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border: 1px solid #00ffcc;
+	border-radius: 50%; /* Organic Geometry */
+	animation: rotateMandala 10s linear infinite;
 	z-index: 5;
 }
 
 /* Secondary layer with offset rotation */
 .sacredMandala::after {
-    border-color: #00e5ff; /* Cyan accent */
-    animation-direction: reverse;
-    animation-duration: 15s;
-    border-radius: 50%;
-    opacity: 0.6;
+	border-color: #00e5ff; /* Cyan accent */
+	animation-direction: reverse;
+	animation-duration: 15s;
+	border-radius: 50%;
+	opacity: 0.6;
 }
 
 /* Center Pulse Effect */
 .sacredMandala-inner {
-    width: 250px;
-    height: 250px;
-    background: radial-gradient(circle, #00ffcc 0%, transparent 70%);
-    border-radius: 50%;
-    animation: pulseCenter 3s ease-in-out infinite;
+	width: 250px;
+	height: 250px;
+	background: radial-gradient(circle, #00ffcc 0%, transparent 70%);
+	border-radius: 50%;
+	animation: pulseCenter 3s ease-in-out infinite;
 }
 
 /* Keyframes for the Animation */
+@keyframes rotateLight {
+	from {
+		transform: rotate(180deg);
+	}
+	to {
+		transform: rotate(-180deg);
+	}
+}
+
+@keyframes rotateLight {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
 @keyframes rotateMandala {
-    from { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(150deg) scale(1.1); }
-    to { transform: rotate(360deg) scale(1); }
+	from {
+		transform: rotate(0deg) scale(1);
+	}
+	50% {
+		transform: rotate(150deg) scale(1.1);
+	}
+	to {
+		transform: rotate(360deg) scale(1);
+	}
 }
 
 @keyframes pulseCenter {
-    0%, 100% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.5); opacity: 1; }
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+	50% {
+		transform: scale(1.5);
+		opacity: 1;
+	}
 }
 
-
-
+/* ==========================================================================
+   Sidebar Cards, Spec Grid & Borders
+   ========================================================================== */
 
 /* Sidebar Container Glow */
 .project-sidebar-card {
-    border: 1px solid #00ffcc !important;
-    border-radius: 12px !important;
-    box-shadow: 0 0 15px rgba(0, 255, 204, 0.2), 
-                inset 0 0 10px rgba(0, 255, 204, 0.1) !important;
-    background: rgba(26, 26, 26, 0.9) !important;
+	border: 1px solid #00ffcc !important;
+	border-radius: 12px !important;
+	box-shadow: 0 0 15px rgba(0, 255, 204, 0.2),
+		inset 0 0 10px rgba(0, 255, 204, 0.1) !important;
+	background: rgba(26, 26, 26, 0.9) !important;
 }
 
 /* Make the icons glow individually */
 .project-sidebar-card svg {
-    filter: drop-shadow(0 0 5px #00ffcc) !important;
+	filter: drop-shadow(0 0 5px #00ffcc) !important;
 }
 
 /* Button Glow on Hover */
 .project-sidebar-card .elementor-button:hover {
-    box-shadow: 0 0 20px #00ffcc !important;
-    transition: all 0.3s ease-in-out !important;
+	box-shadow: 0 0 20px #00ffcc !important;
+	transition: all 0.3s ease-in-out !important;
 }
 
 /* Optional: Subtle lift on hover for the whole card */
 .project-sidebar-card:hover {
-    box-shadow: 0 0 25px rgba(0, 255, 204, 0.4) !important;
-    transform: translateY(-2px);
-    transition: transform 0.3s ease;
+	box-shadow: 0 0 25px rgba(0, 255, 204, 0.4) !important;
+	transform: translateY(-2px);
+	transition: transform 0.3s ease;
 }
-
-
 
 /* Align sidebar meta-list like a chart */
 .project-sidebar-card .elementor-icon-list-item {
-    display: flex !important;
-    align-items: flex-start !important; /* Keeps icon at the top of multi-line text */
-    margin-bottom: 12px;
+	display: flex !important;
+	align-items: flex-start !important; /* Keeps icon at the top of multi-line text */
+	margin-bottom: 12px;
 }
 
 .project-sidebar-card .elementor-icon-list-icon {
-    flex-shrink: 0; /* Prevents icon from squishing when text is long */
-    margin-right: 15px;
-    margin-top: 3px; /* Minor tweak to align icon with first line of text */
+	flex-shrink: 0; /* Prevents icon from squishing when text is long */
+	margin-right: 15px;
+	margin-top: 3px; /* Minor tweak to align icon with first line of text */
 }
 
 .project-sidebar-card .elementor-icon-list-text {
-    line-height: 1.4;
-    display: block;
+	line-height: 1.4;
+	display: block;
 }
 
-
-
 .sidebar-meta-chart {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
 }
 
 .meta-row {
-    display: flex;
-    align-items: flex-start; /* Keeps icons at the top if text wraps */
+	display: flex;
+	align-items: flex-start; /* Keeps icons at the top if text wraps */
 }
 
 .meta-label {
-    width: 100px; /* Fixed width for the 'Chart' look */
-    flex-shrink: 0;
-    color: #00ffcc; /* Your neon green */
-   =
+	width: 100px; /* Fixed width for the 'Chart' look */
+	flex-shrink: 0;
+	color: #00ffcc; /* Your neon green */
+	=
 }
-
-
 
 .neon-icon {
-    margin-right: 5px;
-    filter: drop-shadow(0 0 5px #00ffcc);
+	margin-right: 5px;
+	filter: drop-shadow(0 0 5px #00ffcc);
 }
 
-
-
 .spec-grid-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Two equal columns */
-    gap: 30px;
-    margin-top: 20px;
-    font-family: 'Inconsolata', monospace; /* Professional 'coder' font */
+	display: grid;
+	grid-template-columns: 1fr 1fr; /* Two equal columns */
+	gap: 30px;
+	margin-top: 20px;
+	font-family: 'Inconsolata', monospace; /* Professional 'coder' font */
 }
 
 .spec-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
+	display: flex;
+	align-items: flex-start;
+	gap: 15px;
 }
 
 .spec-bullet {
-    color: #00ffcc; /* Your neon green */
-    font-size: 1.2rem;
-    filter: drop-shadow(0 0 5px #00ffcc);
+	color: #00ffcc; /* Your neon green */
+	font-size: 1.2rem;
+	filter: drop-shadow(0 0 5px #00ffcc);
 }
 
 .spec-content strong {
-    display: block;
-    color: #ffffff;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
+	display: block;
+	color: #ffffff;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin-bottom: 5px;
 }
 
 .spec-content p {
-    color: #b0b0b0;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 0;
+	color: #b0b0b0;
+	font-size: 13px;
+	line-height: 1.5;
+	margin: 0;
 }
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-    .spec-grid-container {
-        grid-template-columns: 1fr; /* Stack to one column */
-    }
+	.spec-grid-container {
+		grid-template-columns: 1fr; /* Stack to one column */
+	}
+
 	nameTitle {
 		font-size: 1rem;
 	}
@@ -556,17 +535,6 @@ var VPData = {"version":"4.1.0","pro":false,"buildUrl":"https:\/\/stephanieottes
 	outline: 1.5px solid #00ffcc66;
 	outline-offset: -1px;
 }
-
-
-
-
-
-
-
-
-
-
-
 </style>
 	<!-- Fonts Plugin CSS - https://fontsplugin.com/ -->
 	<style>
@@ -1598,7 +1566,7 @@ font-family: "JetBrains Mono";
 
 </div></div><div data-column="end" data-placements="1"><div data-items="primary">
 <div class="ct-header-cta" data-id="button">
-	<a href="https://stephanieotteson.com/wp-content/uploads/2026/12/creative-developer-resume-otteson.pdf" class="ct-button-ghost resume-download" data-size="small" aria-label="DOWNLOAD RESUME" target="_blank" rel="noopener noreferrer nofollow">
+	<a href="https://stephanieotteson.com/wp-content/uploads/2026/12/creative-developer-resume-otteson.pdf" class="ct-button-ghost" data-size="small" aria-label="DOWNLOAD RESUME" target="_blank" rel="noopener noreferrer nofollow">
 		DOWNLOAD RESUME	</a>
 </div>
 </div></div></div></div></div></div></div><div data-device="mobile"><div class="ct-sticky-container"><div data-sticky="shrink"><div data-row="middle" data-column-set="2"><div class="ct-container"><div data-column="start" data-placements="1"><div data-items="primary">
